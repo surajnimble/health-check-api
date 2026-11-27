@@ -23,11 +23,11 @@ Status codes: 201 created, 200 ok, 400 bad JSON, 401 unauthorized, 404 not found
 ### 1. D1 database banao
 ```bash
 npx wrangler login
-npx wrangler d1 create health-check-api-db
+npx wrangler d1 create test
 ```
-Output mein `database_id` milega. Usse `wrangler.toml` mein `REPLACE_WITH_YOUR_DATABASE_ID` ki jagah paste karo.
+`wrangler.toml` mein database_name `test` aur database_id already set hai.
 
-(Dashboard se bhi bana sakte ho: Storage & databases -> D1 -> Create database, naam `health-check-api-db`.)
+(Dashboard se bhi bana sakte ho: Storage & databases -> D1 -> Create database, naam `test`.)
 
 ### 2. JWT secret set karo
 Cloudflare Dashboard -> Workers & Pages -> `health-check-api` -> Settings -> **Variables and Secrets** -> Add:
@@ -40,13 +40,13 @@ Random secret banane ke liye: `node -e "console.log(require('crypto').randomByte
 ### 3. Deploy command change karo
 Workers & Pages -> `health-check-api` -> Settings -> Build -> **Deploy command**:
 ```
-npx wrangler d1 migrations apply health-check-api-db --remote && npx wrangler deploy
+npx wrangler d1 migrations apply test --remote && npx wrangler deploy
 ```
 Isse har deploy par DB table apne aap ban/update ho jayegi.
 
 Agar migration step permission error de, to ek baar local se chala lo:
 ```bash
-npx wrangler d1 migrations apply health-check-api-db --remote
+npx wrangler d1 migrations apply test --remote
 ```
 aur Deploy command wapas `npx wrangler deploy` kar do.
 

@@ -1,1 +1,1 @@
-JWT_SECRET=5f3095d21b208c033efb246203f65eaf43ea84e5af35ea6d4eb59436ad74e12151f69d245dc167ed9d6695ff40355529
+JWT_SECRET=change-this-to-a-long-random-string-at-least-32-chars
